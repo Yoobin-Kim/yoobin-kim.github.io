@@ -1,0 +1,13 @@
+{% assign announcements = site.news | sort: 'date' | reverse %} {% assign count = include.limit | default: announcements.size %}
+<ul class="announcement-list">
+  {% for item in announcements limit: count %}
+  <li>
+    <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b, %Y' }}</time>
+    <div>
+      {% if item.inline %} {{ item.content | markdownify | emojify }} {% else %}
+      <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

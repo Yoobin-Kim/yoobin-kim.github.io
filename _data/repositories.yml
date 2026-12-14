@@ -1,14 +1,8 @@
-github_users:
-  - torvalds
-  - alshedivat
+github_username: Yoobin-Kim
 
-repo_description_lines_max: 2
-
+# Public repositories to feature, in display order.
 github_repos:
-  - alshedivat/al-folio
-  - jekyll/jekyll
-  - twbs/bootstrap
-  - jquery/jquery
-  - FortAwesome/Font-Awesome
-  - mathjax/MathJax
-  - jpswalsh/academicons
+  - name: yoobin-kim.github.io
+    description: Source code for my academic website, built with Jekyll and the al-folio theme. RenderCV generates the downloadable CV.
+    language: HTML
+    license: MIT
