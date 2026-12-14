@@ -2,14 +2,14 @@
 html:root {
   --gt-gold: #b3a369;
   --gt-heading: #16334d;
-  --gt-navbar: var(--global-bg-color);
+  --gt-navbar: var(--global-footer-bg-color);
   --global-bg-color: #faf8f5;
   --global-text-color: #243e54;
   --global-text-color-light: #596978;
   --global-theme-color: #74602d;
   --global-code-bg-color: #efecdf;
   --global-divider-color: #deddd2;
-  --global-footer-bg-color: #efeee7;
+  --global-footer-bg-color: #f2efe5;
 
   --global-card-bg-color: var(--global-bg-color);
   --global-hover-color: var(--global-theme-color);
@@ -26,7 +26,6 @@ html:root {
 // al-folio sets data-theme for both explicit and system-selected dark mode.
 html[data-theme="dark"] {
   --gt-heading: #faf8f5;
-  --gt-navbar: #10283e;
   --global-bg-color: #122b40;
   --global-text-color: #e5eaed;
   --global-text-color-light: #b9cad7;
@@ -61,6 +60,7 @@ h6,
 
 .navbar {
   background-color: var(--gt-navbar);
+  border-bottom: 1px solid var(--gt-gold);
   opacity: 1;
 }
 
@@ -69,7 +69,7 @@ h6,
 }
 
 footer.fixed-bottom {
-  border-top: 1px solid var(--global-divider-color);
+  border-top: 1px solid var(--gt-gold);
 }
 
 #light-toggle,
@@ -97,4 +97,152 @@ footer.fixed-bottom {
 
 html[data-theme="dark"] .publications ol.bibliography li .abbr abbr {
   background-color: var(--gt-gold);
+}
+
+// The CV reads each section in the order it appears in _data/cv.yml.
+.academic-cv {
+  line-height: 1.55;
+
+  .cv-header,
+  .cv-row,
+  .cv-links {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .cv-header,
+  .cv-row {
+    justify-content: space-between;
+  }
+
+  .cv-header {
+    align-items: center;
+    flex-wrap: wrap;
+
+    p {
+      color: var(--global-text-color-light);
+      font-size: 1.1rem;
+    }
+  }
+
+  .cv-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 0.3rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-hover-text-color);
+      background: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .cv-links {
+    flex-wrap: wrap;
+    border-block: 1px solid var(--global-divider-color);
+    margin: 1.5rem 0;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  section {
+    margin-top: 2.25rem;
+    scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 400;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--gt-gold);
+    }
+  }
+
+  h2,
+  h3,
+  strong {
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .cv-date {
+    flex-shrink: 0;
+    color: var(--global-theme-color);
+    font-weight: 500;
+    font-size: 0.93rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cv-meta {
+    color: var(--global-text-color-light);
+    margin: 0.15rem 0 0.4rem;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-top: 1.4rem;
+  }
+
+  ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  li::marker {
+    color: var(--global-theme-color);
+  }
+
+  .cv-skill {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    margin-bottom: 0.55rem;
+  }
+
+  @media (max-width: 640px) {
+    .cv-links {
+      column-gap: 1.1rem;
+    }
+
+    .cv-row,
+    .cv-skill {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .cv-date {
+      text-align: left;
+    }
+  }
 }
