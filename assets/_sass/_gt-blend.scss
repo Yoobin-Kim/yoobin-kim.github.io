@@ -1,0 +1,100 @@
+// GT blend. Use Tech Gold for details and a higher-contrast shade for links.
+html:root {
+  --gt-gold: #b3a369;
+  --gt-heading: #16334d;
+  --gt-navbar: var(--global-bg-color);
+  --global-bg-color: #faf8f5;
+  --global-text-color: #243e54;
+  --global-text-color-light: #596978;
+  --global-theme-color: #74602d;
+  --global-code-bg-color: #efecdf;
+  --global-divider-color: #deddd2;
+  --global-footer-bg-color: #efeee7;
+
+  --global-card-bg-color: var(--global-bg-color);
+  --global-hover-color: var(--global-theme-color);
+  --global-hover-text-color: var(--global-bg-color);
+  --global-footer-text-color: var(--global-text-color-light);
+  --global-footer-link-color: var(--global-theme-color);
+  --global-distill-app-color: var(--global-text-color-light);
+  --global-newsletter-bg-color: var(--global-bg-color);
+  --global-newsletter-text-color: var(--global-text-color);
+  --global-back-to-top-bg-color: var(--global-theme-color);
+  --global-back-to-top-text-color: var(--global-bg-color);
+}
+
+// al-folio sets data-theme for both explicit and system-selected dark mode.
+html[data-theme="dark"] {
+  --gt-heading: #faf8f5;
+  --gt-navbar: #10283e;
+  --global-bg-color: #122b40;
+  --global-text-color: #e5eaed;
+  --global-text-color-light: #b9cad7;
+  --global-theme-color: #d0b980;
+  --global-code-bg-color: #233d53;
+  --global-divider-color: #344d62;
+  --global-footer-bg-color: #0d2337;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title > span,
+.news th,
+.publications ol.bibliography li .title {
+  color: var(--gt-heading);
+}
+
+.post-header .desc,
+.social .contact-note,
+.publications h2.bibliography {
+  color: var(--global-text-color-light);
+}
+
+.table,
+.card-text {
+  color: var(--global-text-color);
+}
+
+.navbar {
+  background-color: var(--gt-navbar);
+  opacity: 1;
+}
+
+.navbar .nav-item.active > .nav-link {
+  box-shadow: inset 0 -2px var(--gt-gold);
+}
+
+footer.fixed-bottom {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+#light-toggle,
+#light-toggle .fa-half-sun-moon::before,
+#light-toggle .fa-half-sun-moon::after {
+  color: var(--global-theme-color);
+}
+
+.af-page-link:hover,
+.pagination .page-link:hover {
+  color: var(--global-text-color);
+}
+
+// Keep labels legible on gold backgrounds, leaving custom venue colors alone.
+.publications ol.bibliography li .abbr abbr:not([style]) a,
+.publications ol.bibliography li .abbr abbr:not([style]) div,
+.af-page-item.active .af-page-link,
+.pagination .page-item.active .page-link {
+  color: var(--global-hover-text-color);
+}
+
+::highlight(search) {
+  color: var(--global-hover-text-color);
+}
+
+html[data-theme="dark"] .publications ol.bibliography li .abbr abbr {
+  background-color: var(--gt-gold);
+}
