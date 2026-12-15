@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /repositories/
-title: repo
+title: Repo
 nav: true
 nav_order: 4
 ---

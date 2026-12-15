@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: Ph.D. Student in Robotics @ Georgia Institute of Technology
 headshot: /assets/img/opposum.jpg
@@ -20,8 +20,13 @@ headshot: /assets/img/opposum.jpg
   </aside>
   <div class="about-intro">
     <p>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-      quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      Hi! I’m a Ph.D. student in Robotics at Georgia Tech, advised by
+      <a href="https://kyriakos.ae.gatech.edu/">Dr. Kyriakos G. Vamvoudakis</a>. My research focuses on output feedback control and reinforcement
+      learning to help robots make safe decisions with limited sensor data.
+    </p>
+    <p>
+      Before starting my Ph.D., I earned my B.S. and M.S. in Aerospace Engineering from Georgia Tech, where I worked on the modeling and control of
+      morphing wings.
     </p>
     <h2><a href="{{ '/news/' | relative_url }}">news</a></h2>
     {% include_relative _news-list.html limit=5 %}

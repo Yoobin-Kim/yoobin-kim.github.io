@@ -1,6 +1,6 @@
 ---
 layout: page
-title: project
+title: Project
 permalink: /projects/
 description: A growing collection of your cool projects.
 nav: true
